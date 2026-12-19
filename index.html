@@ -3,52 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivek Kumar Upadhyay | Service Level & Performance Management</title>
+  <title>Service Level & Performance Manager | BI & Analytics Portfolio</title>
   <style>
     :root {
-      --navy: #0f172a;
-      --navy-light: #1e293b;
-      --violet: #7c3aed;
-      --violet-hover: #6d28d9;
-      --violet-soft: #ede9fe;
-      --white: #ffffff;
-      --bg-light: #f8fafc;
-      --text-main: #1e293b;
-      --text-muted: #475569;
-      --border: #e2e8f0;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --accent: #10b981;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-light);
-      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
 
-    /* Navigation */
+    /* Top Navigation Bar */
     header {
-      background-color: var(--navy);
-      color: var(--white);
-      padding: 1rem 2rem;
       position: sticky;
       top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-container {
-      max-width: 1150px;
+      max-width: 1100px;
       margin: 0 auto;
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,394 +51,317 @@
       gap: 1rem;
     }
 
-    .logo {
-      font-size: 1.25rem;
+    .brand {
+      font-size: 1.2rem;
       font-weight: 700;
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: #a78bfa;
+      color: var(--primary);
+      letter-spacing: 0.5px;
     }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-    }
-
-    nav a {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: #a78bfa;
-    }
-
-    /* Hero / Home Section */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #1e1b4b 100%);
-      color: var(--white);
-      padding: 5rem 2rem 4rem;
-    }
-
-    .hero-container {
-      max-width: 1150px;
-      margin: 0 auto;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 3rem;
-    }
-
-    .hero-text {
-      flex: 1.2;
-    }
-
-    .headline-badge {
-      display: inline-block;
-      background-color: rgba(124, 58, 237, 0.25);
-      border: 1px solid #8b5cf6;
-      color: #ddd6fe;
-      padding: 0.4rem 0.9rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-      letter-spacing: 0.3px;
-    }
-
-    .hero-text h1 {
-      font-size: 2.5rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .supporting-line {
-      font-size: 1.2rem;
-      color: #c4b5fd;
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .hero-intro {
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-      max-width: 600px;
-    }
-
-    /* Buttons */
-    .btn-group {
-      display: flex;
+      gap: 0.5rem;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 3rem;
     }
 
-    .btn {
-      padding: 0.75rem 1.4rem;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      display: inline-block;
-    }
-
-    .btn-primary {
-      background-color: var(--violet);
-      color: var(--white);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--violet-hover);
-    }
-
-    .btn-outline {
-      border: 1.5px solid #a78bfa;
-      color: var(--white);
+    .tab-btn {
       background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    .btn-outline:hover {
-      background-color: rgba(167, 139, 250, 0.15);
+    .tab-btn:hover {
+      color: var(--text);
+      background-color: var(--surface);
     }
 
-    /* 3 Proof Points Boxes */
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
+    .tab-btn.active {
+      color: var(--bg);
+      background-color: var(--primary);
+      font-weight: 600;
     }
 
-    .proof-box {
-      background-color: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(167, 139, 250, 0.3);
-      border-radius: 8px;
-      padding: 1.1rem;
+    .resume-btn {
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      margin-left: 0.25rem;
     }
 
-    .proof-box h3 {
-      font-size: 1.5rem;
-      color: #a78bfa;
+    .resume-btn:hover {
+      background-color: var(--primary);
+      color: var(--bg);
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Cards */
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--text);
       margin-bottom: 0.25rem;
     }
 
-    .proof-box p {
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      line-height: 1.3;
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 1.25rem;
+      font-weight: 500;
     }
 
-    /* Photo Area */
-    .hero-photo {
-      flex: 0.8;
-      display: flex;
-      justify-content: center;
-    }
-
-    .photo-frame {
-      width: 320px;
-      height: 360px;
-      border-radius: 16px;
-      border: 4px solid var(--violet);
-      overflow: hidden;
-      background-color: var(--navy-light);
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    /* Sections General */
-    section {
-      padding: 4.5rem 2rem;
-    }
-
-    section:nth-child(even) {
-      background-color: var(--white);
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-title {
-      font-size: 1.9rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-      position: relative;
-      display: inline-block;
-    }
-
-    .section-title::after {
-      content: "";
-      display: block;
-      width: 50px;
-      height: 4px;
-      background-color: var(--violet);
-      margin-top: 0.4rem;
-      border-radius: 2px;
-    }
-
-    .section-subtitle {
+    .lead {
+      font-size: 1.05rem;
       color: var(--text-muted);
-      margin-bottom: 2.5rem;
-    }
-
-    /* Cards & Grids */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      max-width: 850px;
+      margin-bottom: 2rem;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
     }
 
     .card {
-      background: var(--white);
+      background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.75rem;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s;
-    }
-
-    section:nth-child(even) .card {
-      background: var(--bg-light);
+      padding: 1.5rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
-      border-color: #c4b5fd;
+      border-color: var(--primary);
+      transform: translateY(-2px);
     }
 
-    .card h3 {
-      color: var(--navy);
-      margin-bottom: 0.5rem;
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
     }
 
-    .card .meta {
-      font-size: 0.85rem;
-      color: var(--violet);
+    .stat-label {
       font-weight: 600;
-      margin-bottom: 0.75rem;
-      display: block;
+      margin-bottom: 0.4rem;
     }
 
-    /* Skills Pills */
-    .skill-tags {
+    .stat-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Tags / Pills */
+    .tag-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin-top: 1rem;
+      margin-top: 0.75rem;
     }
 
     .tag {
-      background-color: var(--violet-soft);
-      color: var(--violet-hover);
-      padding: 0.4rem 0.85rem;
-      border-radius: 6px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
       font-size: 0.88rem;
-      font-weight: 600;
     }
 
-    /* Resume Banner */
-    .resume-box {
-      background: linear-gradient(135deg, var(--navy), #2e1065);
-      color: var(--white);
-      padding: 3rem;
-      border-radius: 12px;
-      text-align: center;
+    /* Timeline / Experience */
+    .exp-item {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
-    .resume-box h2 {
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       margin-bottom: 0.75rem;
     }
 
-    .resume-box p {
-      color: #cbd5e1;
-      margin-bottom: 1.5rem;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
+    .exp-company {
+      color: var(--primary);
+      font-weight: 600;
     }
 
-    /* Footer */
+    .exp-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    ul.clean-list {
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    ul.clean-list li strong {
+      color: var(--text);
+    }
+
+    /* Contact Box */
+    .contact-item {
+      margin-bottom: 0.85rem;
+      font-size: 1rem;
+    }
+
+    .contact-item span {
+      color: var(--text-muted);
+      display: inline-block;
+      width: 110px;
+    }
+
     footer {
-      background-color: var(--navy);
-      color: #94a3b8;
       text-align: center;
-      padding: 2rem;
-      font-size: 0.9rem;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
     }
 
-    /* Mobile Responsive: Photo moves ABOVE text */
-    @media (max-width: 850px) {
-      .hero-container {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
-
-      .hero-intro {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .btn-group {
-        justify-content: center;
-      }
-
-      .proof-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-frame {
-        width: 240px;
-        height: 270px;
-      }
+    @media (max-width: 650px) {
+      h1 { font-size: 1.75rem; }
+      .nav-container { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
+  <!-- TOP NAVIGATION -->
   <header>
     <div class="nav-container">
-      <a href="#home" class="logo">Vivek Kumar Upadhyay</span></a>
+      <div class="brand">SLM &amp; BI Portfolio</div>
       <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About Me</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#resume">Resume</a>
-        <a href="#contact">Contact</a>
+        <button class="tab-btn active" onclick="openTab(event, 'about')">About</button>
+        <button class="tab-btn" onclick="openTab(event, 'skills')">Skills</button>
+        <button class="tab-btn" onclick="openTab(event, 'experience')">Experience</button>
+        <button class="tab-btn" onclick="openTab(event, 'impact')">Key Impact</button>
+        <button class="tab-btn" onclick="openTab(event, 'education')">Education</button>
+        <button class="tab-btn" onclick="openTab(event, 'contact')">Contact</button>
+        <!-- Resume button intentionally kept empty -->
+        <a href="#" class="resume-btn" onclick="return false;" title="Resume coming soon">Resume</a>
       </nav>
     </div>
   </header>
 
-  <!-- 1. Home Section -->
-  <section class="hero" id="home">
-    <div class="hero-container">
-      <!-- Text on Left -->
-      <div class="hero-text">
-        <div class="headline-badge">Service Level &amp; Performance Management | Data Analytics | Power BI</div>
-        <h1>Measure with Insight. Govern with Foresight. Perform at Height.</h1>
-        <p class="supporting-line">Zero Surprise. Make Leaders' Workload Light.</p>
-        <p class="hero-intro">
-          Recognized for strong leadership presence and stakeholder influence. I do not just create insights, I build high-performing, data-driven teams that run processes end to end. I turn unstructured workflows into streamlined, scalable processes from scratch.
-        </p>
+  <main>
+    <!-- TAB 1: ABOUT -->
+    <section id="about" class="tab-content active">
+      <h1>Service Level &amp; Performance Manager</h1>
+      <div class="subtitle">SLA Governance | Contractual Compliance | Business Intelligence &amp; Analytics</div>
+      <p class="lead">
+        Strategic and results-driven Service Level &amp; Performance Manager with 9+ years of cross-industry experience in IT service governance, EV mobility, and large-scale logistics. Proven track record in elevating SLA performance, minimizing contractual penalties, and converting complex, unstructured workflows into streamlined, audit-ready processes. Widely recognized for strong leadership presence, stakeholder influence, and building high-performing, data-driven teams.
+      </p>
 
-        <div class="btn-group">
-          <a href="#projects" class="btn btn-primary">View My Work</a>
-          <a href="#resume" class="btn btn-outline">View Resume</a>
-          <a href="#contact" class="btn btn-outline">Contact Me</a>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-number">$2.8M</div>
+          <div class="stat-label">Annual Penalty Reduction</div>
+          <div class="stat-desc">Reduced annual contractual penalties from $3M to $200K through deep-dive MSA &amp; data analysis.</div>
         </div>
-
-        <!-- 3 Proof Points Boxes -->
-        <div class="proof-grid">
-          <div class="proof-box">
-            <h3>10+ Years</h3>
-            <p>Deep expertise in Data Analytics &amp; Governance</p>
-          </div>
-          <div class="proof-box">
-            <h3>4 Industries</h3>
-            <p>IT Services, EV Mobility, Logistics &amp; BPO</p>
-          </div>
-          <div class="proof-box">
-            <h3>0 → 100</h3>
-            <p>Structures Built From Scratch</p>
-          </div>
+        <div class="card">
+          <div class="stat-number">82% → 96%</div>
+          <div class="stat-label">SLA Adherence Growth</div>
+          <div class="stat-desc">Elevated compliance across 99 monthly contractual SLAs through proactive governance &amp; early warnings.</div>
+        </div>
+        <div class="card">
+          <div class="stat-number">37 SLAs</div>
+          <div class="stat-label">Portfolio Streamlined</div>
+          <div class="stat-desc">Eliminated non-value-adding SLAs and redundant D&amp;Os via Contract Change Requests (CCRs).</div>
         </div>
       </div>
+    </section>
 
-      <!-- Photo on Right (Moves above text on mobile) -->
-      <div class="hero-photo">
-        <div class="photo-frame">
-          <!-- Replace 'profile.jpg' with your actual image file name in GitHub -->
-          <img src="profile.jpg" alt="Profile Photo" />
+    <!-- TAB 2: SKILLS -->
+    <section id="skills" class="tab-content">
+      <h2>Core Competencies &amp; Tech Stack</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Technical &amp; BI Analytics</h3>
+          <p class="stat-desc">Tools &amp; platforms used for ETL, data modeling, automation, and ITSM workflows.</p>
+          <div class="tag-group">
+            <span class="tag">Power BI</span>
+            <span class="tag">Advanced Excel</span>
+            <span class="tag">Power Query (ETL)</span>
+            <span class="tag">Power Pivot (DAX)</span>
+            <span class="tag">Data Modelling</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Basic Python</span>
+            <span class="tag">VBA Automation</span>
+            <span class="tag">ServiceNow</span>
+            <span class="tag">ITIL® 4 Foundation</span>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
+        <div class="card">
+          <h3>Governance &amp; Leadership</h3>
+          <p class="stat-desc">Functional expertise in contractual compliance, financial controls, and executive reporting.</p>
+          <div class="tag-group">
+            <span class="tag">Service Level Management (SLM)</span>
+            <span class="tag">D&amp;O Tracking</span>
+            <span class="tag">Service Credits &amp; Penalties</span>
+            <span class="tag">Contract Change Requests (CCR)</span>
+            <span class="tag">Exception Management</span>
